@@ -1,0 +1,84 @@
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ public abstract class qp
+/*    */ {
+/*    */   public static final int OBUFFERSIZE = 2304;
+/*    */   public static final int MAXCHANNELS = 2;
+/*    */   
+/*    */   public abstract void append(int paramInt, short paramShort);
+/*    */   
+/*    */   public void appendSamples(int channel, float[] f) {
+/* 56 */     for (int i = 0; i < 32; ) {
+/*    */       
+/* 58 */       short s = chc(f[i++]);
+/* 59 */       append(channel, s);
+/*    */     } 
+/*    */   }
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */   
+/*    */   private final short chc(float sample) {
+/* 68 */     return (sample > 32767.0F) ? Short.MAX_VALUE : ((sample < -32768.0F) ? Short.MIN_VALUE : (short)(int)sample);
+/*    */   }
+/*    */   
+/*    */   public abstract void write_buffer(int paramInt);
+/*    */   
+/*    */   public abstract void close();
+/*    */   
+/*    */   public abstract void clear_buffer();
+/*    */   
+/*    */   public abstract void set_stop_flag();
+/*    */ }
+
+
+/* Location:              C:\Users\neonr\Downloads\est, deep scan on alt computer and testing\KryptonStarryDevEdition.jar!\qp.class
+ * Java compiler version: 6 (50.0)
+ * JD-Core Version:       1.1.3
+ */

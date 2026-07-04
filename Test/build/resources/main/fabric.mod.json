@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "zaladrion",
+  "version": "1.0.0",
+  "name": "Zaladrion",
+  "description": "A modern Fabric client mod with ImGui-powered ClickGUI",
+  "authors": ["Zaladrion Team"],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/zaladrion/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.zaladrion.Zaladrion"]
+  },
+  "mixins": ["zaladrion.mixins.json"],
+  "accessWidener": "zaladrion.accesswidener",
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

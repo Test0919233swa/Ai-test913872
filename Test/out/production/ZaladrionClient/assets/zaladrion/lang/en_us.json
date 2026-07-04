@@ -1,0 +1,6 @@
+{
+  "modmenu.nameTranslation.zaladrion": "Zaladrion",
+  "modmenu.descriptionTranslation.zaladrion": "A modern Fabric client mod with ImGui-powered ClickGUI",
+  "key.zaladrion.category": "Zaladrion Client",
+  "key.zaladrion.open_gui": "Open ClickGUI"
+}

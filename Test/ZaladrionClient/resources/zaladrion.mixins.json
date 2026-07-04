@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "dev.zaladrion.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "ZaladrionBootstrapMixin",
+    "KeyboardMixin",
+    "MouseMixin",
+    "InGameHudMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

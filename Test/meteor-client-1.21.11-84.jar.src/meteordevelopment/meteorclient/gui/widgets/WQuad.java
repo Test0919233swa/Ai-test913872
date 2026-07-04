@@ -1,0 +1,23 @@
+/*    */ package meteordevelopment.meteorclient.gui.widgets;
+/*    */ 
+/*    */ import meteordevelopment.meteorclient.utils.render.color.Color;
+/*    */ 
+/*    */ public abstract class WQuad extends WWidget {
+/*    */   public Color color;
+/*    */   
+/*    */   public WQuad(Color color) {
+/* 14 */     this.color = color;
+/*    */   }
+/*    */   
+/*    */   protected void onCalculateSize() {
+/* 19 */     double s = this.theme.scale(32.0D);
+/* 21 */     this.width = s;
+/* 22 */     this.height = s;
+/*    */   }
+/*    */ }
+
+
+/* Location:              C:\Users\neonr\Downloads\meteor-client-1.21.11-84.jar!\meteordevelopment\meteorclient\gui\widgets\WQuad.class
+ * Java compiler version: 21 (65.0)
+ * JD-Core Version:       1.1.3
+ */

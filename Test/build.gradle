@@ -1,0 +1,75 @@
+plugins {
+    id 'fabric-loom' version '1.17.13'
+    id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+tasks.named('jar') {
+    archiveFileName = 'ZaladrionClient1.21.11.jar'
+}
+
+tasks.named('remapJar') {
+    archiveFileName = 'ZaladrionClient1.21.11.jar'
+}
+
+loom {
+    accessWidenerPath = file('ZaladrionClient/resources/zaladrion.accesswidener')
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+
+    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine'
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['ZaladrionClient/java']
+            exclude '**/ConfigManagerTest.java'
+        }
+        resources {
+            srcDirs = ['ZaladrionClient/resources']
+        }
+    }
+    test {
+        java {
+            srcDirs = ['src/test/java']
+        }
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 21
+}
+
+test {
+    useJUnitPlatform()
+}
+
+java {
+    withSourcesJar()
+
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}

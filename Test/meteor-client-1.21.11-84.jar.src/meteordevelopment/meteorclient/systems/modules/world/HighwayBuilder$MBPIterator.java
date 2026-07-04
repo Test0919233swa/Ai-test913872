@@ -1,0 +1,26 @@
+/*      */ package meteordevelopment.meteorclient.systems.modules.world;
+/*      */ 
+/*      */ import java.util.Iterator;
+/*      */ import meteordevelopment.meteorclient.utils.misc.MBlockPos;
+/*      */ import org.jetbrains.annotations.NotNull;
+/*      */ 
+/*      */ interface MBPIterator extends Iterator<MBlockPos>, Iterable<MBlockPos> {
+/*      */   void save();
+/*      */   
+/*      */   void restore();
+/*      */   
+/*      */   @NotNull
+/*      */   default Iterator<MBlockPos> iterator() {
+/* 2188 */     return this;
+/*      */   }
+/*      */   
+/*      */   default int placementsPerTick(HighwayBuilder b) {
+/* 2192 */     return ((Integer)b.placementsPerTick.get()).intValue();
+/*      */   }
+/*      */ }
+
+
+/* Location:              C:\Users\neonr\Downloads\meteor-client-1.21.11-84.jar!\meteordevelopment\meteorclient\systems\modules\world\HighwayBuilder$MBPIterator.class
+ * Java compiler version: 21 (65.0)
+ * JD-Core Version:       1.1.3
+ */

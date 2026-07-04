@@ -1,0 +1,55 @@
+/*      */ package meteordevelopment.meteorclient.systems.modules.world;
+/*      */ 
+/*      */ import meteordevelopment.meteorclient.utils.misc.MBlockPos;
+/*      */ import net.minecraft.class_1297;
+/*      */ 
+/*      */ class null implements HighwayBuilder.MBPIterator {
+/*      */   private int i;
+/*      */   
+/*      */   private int w;
+/*      */   
+/*      */   private int pi;
+/*      */   
+/*      */   private int pw;
+/*      */   
+/*      */   public boolean hasNext() {
+/* 2564 */     return (this.i < 2 && this.w < ((Integer)this.this$1.this$0.width.get()).intValue());
+/*      */   }
+/*      */   
+/*      */   public MBlockPos next() {
+/* 2569 */     HighwayBuilder.DiagonalBlockPosProvider.this.pos2.set(HighwayBuilder.DiagonalBlockPosProvider.this.pos).offset(this.this$1.this$0.rightDir, this.w++);
+/* 2571 */     if (this.w >= ((this.i == 0) ? (((Integer)this.this$1.this$0.width.get()).intValue() - 1) : ((Integer)this.this$1.this$0.width.get()).intValue())) {
+/* 2572 */       this.w = 0;
+/* 2573 */       this.i++;
+/* 2575 */       HighwayBuilder.DiagonalBlockPosProvider.this.pos.coerceBlockLevel((class_1297)(HighwayBuilder.access$13000(this.this$1.this$0)).field_1724).add(0, -1, 0).offset(this.this$1.this$0.dir).offset(this.this$1.this$0.leftDir, this.this$1.this$0.getWidthLeft());
+/*      */     } 
+/* 2578 */     return HighwayBuilder.DiagonalBlockPosProvider.this.pos2;
+/*      */   }
+/*      */   
+/*      */   private void initPos() {
+/* 2582 */     if (this.i == 0) {
+/* 2582 */       HighwayBuilder.DiagonalBlockPosProvider.this.pos.coerceBlockLevel((class_1297)(HighwayBuilder.access$13100(this.this$1.this$0)).field_1724).add(0, -1, 0).offset(this.this$1.this$0.dir.rotateLeft()).offset(this.this$1.this$0.leftDir, this.this$1.this$0.getWidthLeft() - 1);
+/*      */     } else {
+/* 2583 */       HighwayBuilder.DiagonalBlockPosProvider.this.pos.coerceBlockLevel((class_1297)(HighwayBuilder.access$13200(this.this$1.this$0)).field_1724).add(0, -1, 0).offset(this.this$1.this$0.dir).offset(this.this$1.this$0.leftDir, this.this$1.this$0.getWidthLeft());
+/*      */     } 
+/*      */   }
+/*      */   
+/*      */   public void save() {
+/* 2588 */     this.pi = this.i;
+/* 2589 */     this.pw = this.w;
+/* 2590 */     this.i = this.w = 0;
+/* 2592 */     initPos();
+/*      */   }
+/*      */   
+/*      */   public void restore() {
+/* 2597 */     this.i = this.pi;
+/* 2598 */     this.w = this.pw;
+/* 2600 */     initPos();
+/*      */   }
+/*      */ }
+
+
+/* Location:              C:\Users\neonr\Downloads\meteor-client-1.21.11-84.jar!\meteordevelopment\meteorclient\systems\modules\world\HighwayBuilder$DiagonalBlockPosProvider$2.class
+ * Java compiler version: 21 (65.0)
+ * JD-Core Version:       1.1.3
+ */

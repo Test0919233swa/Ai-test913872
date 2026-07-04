@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.zaladrion.command.CommandManagerTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-07-04T10:07:24.361Z" hostname="codespaces-f37bef" time="0.762">
+  <properties/>
+  <testcase name="unknownCommandsAreRejected()" classname="dev.zaladrion.command.CommandManagerTest" time="0.022"/>
+  <testcase name="helpCommandIsAccepted()" classname="dev.zaladrion.command.CommandManagerTest" time="0.718"/>
+  <system-out><![CDATA[[10:07:25] [Test worker/INFO]: Available commands: help, modules, profile
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
